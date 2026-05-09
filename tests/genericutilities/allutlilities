@@ -1,0 +1,61 @@
+const ExcelJS = require('exceljs');
+
+async function readExcel(filePath) {
+  const workbook = new ExcelJS.Workbook();
+  await workbook.xlsx.readFile(filePath);
+  const sheet = workbook.getWorksheet(1);
+
+  const data = [];
+  sheet.eachRow((row, rowNumber) => {
+    if (rowNumber > 1) {
+      data.push({
+        username: row.getCell(1).value,
+        password: row.getCell(2).value
+      });
+    }
+  });
+
+  return data;
+}
+
+module.exports = { readExcel };
+2️⃣ Random Data Utility
+function generateEmail() {
+  return `user${Date.now()}@test.com`;
+}
+
+function generateNumber() {
+  return Math.floor(Math.random() * 10000);
+}
+
+module.exports = { generateEmail, generateNumber };
+
+3️⃣ Wait Utility (Custom waits)
+async function waitForSeconds(page, seconds) {
+  await page.waitForTimeout(seconds * 1000);
+}
+
+module.exports = { waitForSeconds };
+4️⃣ Screenshot Utility
+async function takeScreenshot(page, name) {
+  await page.screenshot({ path: `screenshots/${name}.png` });
+}
+
+module.exports = { takeScreenshot };
+5️⃣ API Utility
+async function getRequest(request, url) {
+  const response = await request.get(url);
+  return response.json();
+}
+
+module.exports = { getRequest };
+🔷 How to Use Utility in Test
+const { test } = require('@playwright/test');
+const { generateEmail } = require('../utils/randomUtil');
+
+test('signup test', async ({ page }) => {
+  const email = generateEmail();
+
+  await page.goto('https://example.com');
+  await page.fill('#email', email);
+});

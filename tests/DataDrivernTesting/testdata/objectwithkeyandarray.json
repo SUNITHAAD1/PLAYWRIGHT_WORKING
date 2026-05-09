@@ -1,0 +1,38 @@
+{"valid":[
+            {
+                "url":"https://practicetestautomation.com/practice-test-login/",
+                "usn":"studet",
+                "pwd":"Password123"
+            },
+            {
+                "url":"https://practicetestautomation.com/practice-test-login/",
+                "usn":"student",
+                "pwd":"assword123"
+            },
+            {
+                "url":"https://practicetestautomation.com/practice-test-login/",
+                "usn":"student",
+                "pwd":"Password123"
+            },
+            {
+                "url":"https://practicetestautomation.com/practice-test-login/",
+                "usn":"student",
+                "pwd":"Password123"
+            }
+        ],
+  "invalid":
+            [
+                {
+                "url":"https://practicetestautomation.com/practice-test-login/",
+                "usn":"student",
+                "pwd":"Passord123"
+            },
+            {
+                "url":"https://practicetestautomation.com/practice-test-login/",
+                "usn":"student",
+                "pwd":"Passord123"
+            }
+
+
+            ]
+}
